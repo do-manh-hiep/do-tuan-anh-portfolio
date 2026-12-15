@@ -1,9 +1,10 @@
+import { Fragment } from 'react';
 import {
-  KATEM_ASSETS,
-  KATEM_PROFILE,
-  SERVICES_LIST,
-  WHY_CHOOSE_ME_LIST,
-} from '../data/katemData';
+  ABOUT_DATA,
+  SERVICES_DATA,
+  SITE_ASSETS,
+  WHY_CHOOSE_ME_DATA,
+} from '../data';
 
 export function AboutAndServicesSection() {
   return (
@@ -14,12 +15,12 @@ export function AboutAndServicesSection() {
             <section id="about-section" className="about-section-wrapper">
               <div data-w-id="e62a77d9-c86d-abba-0650-e7e8e7fc19a8" className="about-headline-block">
                 <div className="section-headline-text text-3xl text-weight-semibold text-color-black-900">
-                  About me
+                  {ABOUT_DATA.heading}
                 </div>
               </div>
               <div data-w-id="e62a77d9-c86d-abba-0650-e7e8e7fc19ab" className="about-text-block">
                 <p className="about-text text-xl text-weight-medium text-color-black-900">
-                  {KATEM_PROFILE.aboutText}
+                  {ABOUT_DATA.aboutText}
                 </p>
               </div>
             </section>
@@ -34,7 +35,7 @@ export function AboutAndServicesSection() {
               <div className="home-services-headlne-content-wrapper section-headline-margin">
                 <div data-w-id="e62a77d9-c86d-abba-0650-e7e8e7fc19b3" className="home-services-headline">
                   <div className="section-headline-text text-3xl text-weight-semibold text-color-black-900">
-                    Services
+                    {SERVICES_DATA.heading}
                   </div>
                 </div>
                 <div
@@ -43,23 +44,23 @@ export function AboutAndServicesSection() {
                 >
                   <a
                     data-w-id="f369ae66-cf1c-0ea0-8eb0-a3de8bea2b55"
-                    href="#contact-footer"
+                    href={SERVICES_DATA.ctaHref}
                     className="button-normal-white-wrapper-2 w-inline-block"
                   >
                     <div className="button-normal-white-text-2 text-sm text-weight-medium text-style-no_wrap text-color-black-900">
-                      Get in Touch
+                      {SERVICES_DATA.ctaLabel}
                     </div>
                     <div className="button-normal-white-arrow-block-2">
                       <img
                         loading="lazy"
-                        src={KATEM_ASSETS.arrowBlackUrl}
-                        alt="Arrow Image"
+                        src={SITE_ASSETS.arrowBlackUrl}
+                        alt="Arrow"
                         className="button-white-arrow-image-black-2"
                       />
                       <img
                         loading="lazy"
-                        src={KATEM_ASSETS.arrowWhiteUrl}
-                        alt="Arrow Image"
+                        src={SITE_ASSETS.arrowWhiteUrl}
+                        alt="Arrow"
                         className="button-white-arrow-image-white-2"
                       />
                     </div>
@@ -68,7 +69,7 @@ export function AboutAndServicesSection() {
               </div>
 
               <div className="table-card-content-wrapper">
-                {SERVICES_LIST.map((service, idx) => (
+                {SERVICES_DATA.items.map((service, idx) => (
                   <div key={service.number} className={`table-card-0${idx + 1}`}>
                     <a
                       data-w-id={service.wId}
@@ -89,17 +90,14 @@ export function AboutAndServicesSection() {
                             {service.title}
                           </div>
                           <div className="home-services-type-wrapper">
-                            <div className="home-services-card-type-text text-sm text-color-black-700 text-style-no_wrap">
-                              {service.tags[0]}
-                            </div>
-                            <div className="vertical-line" />
-                            <div className="home-services-card-type-text text-sm text-color-black-700 text-style-no_wrap">
-                              {service.tags[1]}
-                            </div>
-                            <div className="vertical-line" />
-                            <div className="home-services-card-type-text text-sm text-color-black-700 text-style-no_wrap">
-                              {service.tags[2]}
-                            </div>
+                            {service.tags.map((tag, tagIdx) => (
+                              <Fragment key={`${service.number}-${tagIdx}`}>
+                                {tagIdx > 0 && <div className="vertical-line" />}
+                                <div className="home-services-card-type-text text-sm text-color-black-700 text-style-no_wrap">
+                                  {tag}
+                                </div>
+                              </Fragment>
+                            ))}
                           </div>
                         </div>
                       </div>
@@ -128,7 +126,7 @@ export function AboutAndServicesSection() {
               <div className="why-choose-me--headline-content-wrapper section-headline-margin">
                 <div data-w-id="e62a77d9-c86d-abba-0650-e7e8e7fc1a2c" className="why-choose-me-headline">
                   <div className="section-headline-text text-3xl text-weight-semibold text-color-black-900">
-                    Why choose me?
+                    {WHY_CHOOSE_ME_DATA.heading}
                   </div>
                 </div>
                 <div
@@ -137,23 +135,23 @@ export function AboutAndServicesSection() {
                 >
                   <a
                     data-w-id="f369ae66-cf1c-0ea0-8eb0-a3de8bea2b55"
-                    href="#my-work"
+                    href={WHY_CHOOSE_ME_DATA.ctaHref}
                     className="button-normal-white-wrapper-2 w-inline-block"
                   >
                     <div className="button-normal-white-text-2 text-sm text-weight-medium text-style-no_wrap text-color-black-900">
-                      See My Work
+                      {WHY_CHOOSE_ME_DATA.ctaLabel}
                     </div>
                     <div className="button-normal-white-arrow-block-2">
                       <img
                         loading="lazy"
-                        src={KATEM_ASSETS.arrowBlackUrl}
-                        alt="Arrow Image"
+                        src={SITE_ASSETS.arrowBlackUrl}
+                        alt="Arrow"
                         className="button-white-arrow-image-black-2"
                       />
                       <img
                         loading="lazy"
-                        src={KATEM_ASSETS.arrowWhiteUrl}
-                        alt="Arrow Image"
+                        src={SITE_ASSETS.arrowWhiteUrl}
+                        alt="Arrow"
                         className="button-white-arrow-image-white-2"
                       />
                     </div>
@@ -162,7 +160,7 @@ export function AboutAndServicesSection() {
               </div>
 
               <div data-w-id="e62a77d9-c86d-abba-0650-e7e8e7fc1a36" className="why-choose-me-content-wrapper">
-                {WHY_CHOOSE_ME_LIST.map((card) => (
+                {WHY_CHOOSE_ME_DATA.items.map((card) => (
                   <div key={card.number} className="why-choose-me-card">
                     <a
                       href="#why-choose-me"

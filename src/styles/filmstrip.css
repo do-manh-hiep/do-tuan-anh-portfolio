@@ -5,6 +5,18 @@ body,
   overflow-x: clip;
 }
 
+/* Header text nickname (khi chưa dùng logo ảnh) */
+.katem-brand-nickname {
+  font-family: 'Inter', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #0c0407;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
 /* =========================================================
    1. DIAGONAL FILMSTRIP MARQUEE (Tông sáng đồng bộ Kate.M)
    ========================================================= */
@@ -231,15 +243,6 @@ body,
   border: 1px solid #e5e5e5;
   border-radius: 10px;
   overflow: hidden;
-}
-
-.filmstrip-frame video {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
 }
 
 .filmstrip-frame video {

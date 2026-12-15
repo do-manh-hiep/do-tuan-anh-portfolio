@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import './styles/filmstrip.css';
+import { SEO_CONFIG } from './data';
 import { Navbar } from './components/Navbar';
 import { HeroFilmstripSection } from './components/HeroFilmstripSection';
 import { AboutAndServicesSection } from './components/AboutAndServicesSection';
@@ -19,7 +20,42 @@ declare global {
   }
 }
 
+function upsertMetaTag(attrName: 'name' | 'property', attrValue: string, content: string) {
+  if (!content) return;
+  let tag = document.querySelector<HTMLMetaElement>(`meta[${attrName}="${attrValue}"]`);
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute(attrName, attrValue);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', content);
+}
+
+function upsertLinkTag(rel: string, href: string) {
+  if (!href) return;
+  let link = document.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`);
+  if (!link) {
+    link = document.createElement('link');
+    link.setAttribute('rel', rel);
+    document.head.appendChild(link);
+  }
+  link.setAttribute('href', href);
+}
+
 export function App() {
+  useEffect(() => {
+    document.documentElement.lang = SEO_CONFIG.lang;
+    document.title = SEO_CONFIG.title;
+    upsertMetaTag('name', 'description', SEO_CONFIG.description);
+    upsertMetaTag('name', 'keywords', SEO_CONFIG.keywords);
+    upsertMetaTag('name', 'author', SEO_CONFIG.author);
+    upsertMetaTag('property', 'og:title', SEO_CONFIG.ogTitle);
+    upsertMetaTag('property', 'og:description', SEO_CONFIG.ogDescription);
+    upsertMetaTag('property', 'og:image', SEO_CONFIG.ogImage);
+    upsertLinkTag('icon', SEO_CONFIG.faviconUrl);
+    upsertLinkTag('apple-touch-icon', SEO_CONFIG.appleTouchIconUrl);
+  }, []);
+
   useEffect(() => {
     const initWebflow = () => {
       const wf = window.Webflow;

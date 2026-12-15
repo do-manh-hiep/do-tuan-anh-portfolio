@@ -1,9 +1,5 @@
 import { useState } from 'react';
-import {
-  FAQ_LIST,
-  KATEM_ASSETS,
-  WORKING_PROCESS_LIST,
-} from '../data/katemData';
+import { FAQ_DATA, SITE_ASSETS, WORKING_PROCESS_DATA } from '../data';
 
 export function ProcessReviewsFaqSection() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
@@ -14,7 +10,6 @@ export function ProcessReviewsFaqSection() {
 
   return (
     <>
-
       <section id="working-process" className="working-process-section section-margin">
         <div className="w-layout-blockcontainer global-wrapper w-container">
           <div className="global-padding">
@@ -22,7 +17,7 @@ export function ProcessReviewsFaqSection() {
               <div className="section-headlne-content-wrapper section-headline-margin">
                 <div data-w-id="e62a77d9-c86d-abba-0650-e7e8e7fc1afc" className="section-headline">
                   <div className="section-headline-text text-3xl text-weight-semibold text-color-black-900">
-                    Working process
+                    {WORKING_PROCESS_DATA.heading}
                   </div>
                 </div>
                 <div
@@ -31,23 +26,23 @@ export function ProcessReviewsFaqSection() {
                 >
                   <a
                     data-w-id="f369ae66-cf1c-0ea0-8eb0-a3de8bea2b55"
-                    href="#contact-footer"
+                    href={WORKING_PROCESS_DATA.ctaHref}
                     className="button-normal-white-wrapper-2 w-inline-block"
                   >
                     <div className="button-normal-white-text-2 text-sm text-weight-medium text-style-no_wrap text-color-black-900">
-                      Get in Touch
+                      {WORKING_PROCESS_DATA.ctaLabel}
                     </div>
                     <div className="button-normal-white-arrow-block-2">
                       <img
                         loading="lazy"
-                        src={KATEM_ASSETS.arrowBlackUrl}
-                        alt="Arrow Image"
+                        src={SITE_ASSETS.arrowBlackUrl}
+                        alt="Arrow"
                         className="button-white-arrow-image-black-2"
                       />
                       <img
                         loading="lazy"
-                        src={KATEM_ASSETS.arrowWhiteUrl}
-                        alt="Arrow Image"
+                        src={SITE_ASSETS.arrowWhiteUrl}
+                        alt="Arrow"
                         className="button-white-arrow-image-white-2"
                       />
                     </div>
@@ -56,7 +51,7 @@ export function ProcessReviewsFaqSection() {
               </div>
 
               <div data-w-id="e62a77d9-c86d-abba-0650-e7e8e7fc1b06" className="working-process-content-wrapper">
-                {WORKING_PROCESS_LIST.map((proc) => (
+                {WORKING_PROCESS_DATA.items.map((proc) => (
                   <div key={proc.step} className="working-process-step-card">
                     <a
                       href="#working-process"
@@ -96,7 +91,6 @@ export function ProcessReviewsFaqSection() {
         </div>
       </section>
 
-
       <section id="faq" className="faq-section section-margin">
         <div className="w-layout-blockcontainer global-wrapper w-container">
           <div className="global-padding">
@@ -104,7 +98,7 @@ export function ProcessReviewsFaqSection() {
               <div className="section-headlne-content-wrapper section-headline-margin">
                 <div data-w-id="e62a77d9-c86d-abba-0650-e7e8e7fc1bc0" className="section-headline">
                   <div className="section-headline-text text-3xl text-weight-semibold text-color-black-900">
-                    FAQ
+                    {FAQ_DATA.heading}
                   </div>
                 </div>
                 <div
@@ -113,23 +107,23 @@ export function ProcessReviewsFaqSection() {
                 >
                   <a
                     data-w-id="f369ae66-cf1c-0ea0-8eb0-a3de8bea2b55"
-                    href="#contact-footer"
+                    href={FAQ_DATA.ctaHref}
                     className="button-normal-white-wrapper-2 w-inline-block"
                   >
                     <div className="button-normal-white-text-2 text-sm text-weight-medium text-style-no_wrap text-color-black-900">
-                      Ask a Question
+                      {FAQ_DATA.ctaLabel}
                     </div>
                     <div className="button-normal-white-arrow-block-2">
                       <img
                         loading="lazy"
-                        src={KATEM_ASSETS.arrowBlackUrl}
-                        alt="Arrow Image"
+                        src={SITE_ASSETS.arrowBlackUrl}
+                        alt="Arrow"
                         className="button-white-arrow-image-black-2"
                       />
                       <img
                         loading="lazy"
-                        src={KATEM_ASSETS.arrowWhiteUrl}
-                        alt="Arrow Image"
+                        src={SITE_ASSETS.arrowWhiteUrl}
+                        alt="Arrow"
                         className="button-white-arrow-image-white-2"
                       />
                     </div>
@@ -139,7 +133,7 @@ export function ProcessReviewsFaqSection() {
 
               <div className="faq-content-wrapper">
                 <div data-w-id="e62a77d9-c86d-abba-0650-e7e8e7fc1bcb" className="faq-content-block">
-                  {FAQ_LIST.map((faq, idx) => {
+                  {FAQ_DATA.items.map((faq, idx) => {
                     const isOpen = openFaqIndex === idx;
                     return (
                       <div key={faq.wId} className="faq-item-wrapper">

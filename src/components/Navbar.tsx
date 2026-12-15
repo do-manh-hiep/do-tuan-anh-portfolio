@@ -1,4 +1,4 @@
-import { KATEM_ASSETS, NAV_LINKS } from '../data/katemData';
+import { HEADER_CONFIG, NAV_LINKS, SITE_ASSETS } from '../data';
 
 export function Navbar() {
   return (
@@ -15,7 +15,16 @@ export function Navbar() {
         <div className="global-padding">
           <div className="nav-wrapper">
             <a href="/" aria-current="page" className="logo-link w-nav-brand w--current">
-              <img loading="lazy" src={KATEM_ASSETS.logoUrl} alt="Logo Image" className="logo-image-2" />
+              {HEADER_CONFIG.logoImageUrl ? (
+                <img
+                  loading="lazy"
+                  src={HEADER_CONFIG.logoImageUrl}
+                  alt={HEADER_CONFIG.nickname}
+                  className="logo-image-2"
+                />
+              ) : (
+                <span className="katem-brand-nickname">{HEADER_CONFIG.nickname}</span>
+              )}
             </a>
             <nav role="navigation" className="nav-menu w-nav-menu">
               <div className="menu-wrapper">
@@ -37,21 +46,21 @@ export function Navbar() {
                   </a>
                 ))}
               </div>
-              <a href="#contact-footer" className="button-normal-black-wrapper-2 w-inline-block">
+              <a href={HEADER_CONFIG.ctaHref} className="button-normal-black-wrapper-2 w-inline-block">
                 <div className="button-normal-black-text-2 text-sm text-weight-medium-2 text-style-no_wrap text-color-white-2">
-                  Contact Me
+                  {HEADER_CONFIG.ctaLabel}
                 </div>
                 <div className="button-normal-white-arrow-block-2">
                   <img
                     loading="lazy"
-                    src={KATEM_ASSETS.arrowBlackUrl}
-                    alt="Arrow Image"
+                    src={SITE_ASSETS.arrowBlackUrl}
+                    alt="Arrow"
                     className="button-normal-black-arrow-image-black-2"
                   />
                   <img
                     loading="lazy"
-                    src={KATEM_ASSETS.arrowWhiteUrl}
-                    alt="Arrow Image"
+                    src={SITE_ASSETS.arrowWhiteUrl}
+                    alt="Arrow"
                     className="button-normal-black-arrow-image-white-2"
                   />
                 </div>

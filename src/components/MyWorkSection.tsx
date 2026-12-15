@@ -1,5 +1,11 @@
 import { useState } from 'react';
-import { KATEM_ASSETS, MY_WORK_PROJECTS, type WorkVideoProject } from '../data/katemData';
+import {
+  MY_WORK_PROJECTS,
+  MY_WORK_SECTION_DATA,
+  SITE_ASSETS,
+  WORK_UI_LABELS,
+  type WorkVideoProject,
+} from '../data';
 
 export function MyWorkSection() {
   const [activeProject, setActiveProject] = useState<WorkVideoProject | null>(null);
@@ -12,7 +18,7 @@ export function MyWorkSection() {
             <div className="section-headlne-content-wrapper section-headline-margin">
               <div data-w-id="e62a77d9-c86d-abba-0650-e7e8e7fc1a72" className="experience-headline">
                 <div className="section-headline-text text-3xl text-weight-semibold text-color-black-900">
-                  My work
+                  {MY_WORK_SECTION_DATA.heading}
                 </div>
               </div>
               <div
@@ -21,23 +27,23 @@ export function MyWorkSection() {
               >
                 <a
                   data-w-id="f369ae66-cf1c-0ea0-8eb0-a3de8bea2b55"
-                  href="#contact-footer"
+                  href={MY_WORK_SECTION_DATA.ctaHref}
                   className="button-normal-white-wrapper-2 w-inline-block"
                 >
                   <div className="button-normal-white-text-2 text-sm text-weight-medium text-style-no_wrap text-color-black-900">
-                    Start a Project
+                    {MY_WORK_SECTION_DATA.ctaLabel}
                   </div>
                   <div className="button-normal-white-arrow-block-2">
                     <img
                       loading="lazy"
-                      src={KATEM_ASSETS.arrowBlackUrl}
-                      alt="Arrow Image"
+                      src={SITE_ASSETS.arrowBlackUrl}
+                      alt="Arrow"
                       className="button-white-arrow-image-black-2"
                     />
                     <img
                       loading="lazy"
-                      src={KATEM_ASSETS.arrowWhiteUrl}
-                      alt="Arrow Image"
+                      src={SITE_ASSETS.arrowWhiteUrl}
+                      alt="Arrow"
                       className="button-white-arrow-image-white-2"
                     />
                   </div>
@@ -54,17 +60,21 @@ export function MyWorkSection() {
                 >
                   <div className="katem-work-video-box">
                     <video
-                      poster={project.posterUrl}
+                      poster={project.posterUrl || undefined}
                       autoPlay
                       loop
                       muted
                       playsInline
-                      style={{ backgroundImage: `url("${project.posterUrl}")` }}
+                      style={
+                        project.posterUrl
+                          ? { backgroundImage: `url("${project.posterUrl}")` }
+                          : undefined
+                      }
                     >
-                      <source src={project.mp4Url} type="video/mp4" />
-                      <source src={project.webmUrl} type="video/webm" />
+                      {project.mp4Url && <source src={project.mp4Url} type="video/mp4" />}
+                      {project.webmUrl && <source src={project.webmUrl} type="video/webm" />}
                     </video>
-                    <span className="katem-work-play-badge">▶ Watch Video</span>
+                    <span className="katem-work-play-badge">{WORK_UI_LABELS.watchButtonLabel}</span>
                   </div>
 
                   <div className="katem-work-meta">
@@ -99,7 +109,7 @@ export function MyWorkSection() {
                 className="katem-video-modal-close"
                 onClick={() => setActiveProject(null)}
               >
-                Close ✕
+                {WORK_UI_LABELS.closeButtonLabel}
               </button>
             </div>
 
@@ -114,7 +124,7 @@ export function MyWorkSection() {
               ) : (
                 <video
                   src={activeProject.mp4Url}
-                  poster={activeProject.posterUrl}
+                  poster={activeProject.posterUrl || undefined}
                   controls
                   autoPlay
                   playsInline

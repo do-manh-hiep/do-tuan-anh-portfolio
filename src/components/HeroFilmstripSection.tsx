@@ -1,4 +1,4 @@
-import { MARQUEE_VIDEOS } from '../data/katemData';
+import { HERO_MARQUEE_TEXT, MARQUEE_VIDEOS } from '../data';
 
 const PERFORATION_HOLES = Array.from({ length: 12 });
 const TEXT_REPEATS = Array.from({ length: 8 });
@@ -20,7 +20,8 @@ function FilmTextRow() {
         <div key={trackIdx} className="filmstrip-text-group">
           {TEXT_REPEATS.map((_, idx) => (
             <h4 key={idx} className="filmstrip-marquee-word">
-              SHOW YOUR <span className="filmstrip-marquee-outline">BEST</span>
+              {HERO_MARQUEE_TEXT.solidWord}{' '}
+              <span className="filmstrip-marquee-outline">{HERO_MARQUEE_TEXT.outlineWord}</span>
             </h4>
           ))}
         </div>
@@ -32,7 +33,6 @@ function FilmTextRow() {
 export function HeroFilmstripSection() {
   return (
     <section className="home-hero-section">
-
       {/* Dải cuộn phim chéo */}
       <div className="filmstrip-hero-stage">
         <div className="filmstrip-tilt-band">
@@ -46,15 +46,17 @@ export function HeroFilmstripSection() {
                     <div className="filmstrip-frame">
                       <video
                         id={item.videoIds[trackIdx]}
-                        poster={item.posterUrl}
+                        poster={item.posterUrl || undefined}
                         autoPlay
                         loop
                         muted
                         playsInline
-                        style={{ backgroundImage: `url("${item.posterUrl}")` }}
+                        style={
+                          item.posterUrl ? { backgroundImage: `url("${item.posterUrl}")` } : undefined
+                        }
                       >
-                        <source src={item.mp4Url} type="video/mp4" />
-                        <source src={item.webmUrl} type="video/webm" />
+                        {item.mp4Url && <source src={item.mp4Url} type="video/mp4" />}
+                        {item.webmUrl && <source src={item.webmUrl} type="video/webm" />}
                       </video>
                     </div>
                     <FilmPerforations />
@@ -73,7 +75,7 @@ export function HeroFilmstripSection() {
           <div className="katem-scroll-unit">
             <span className="katem-scroll-line" />
             <span className="katem-scroll-label-box">
-              <span className="katem-scroll-label">SCROLL</span>
+              <span className="katem-scroll-label">{HERO_MARQUEE_TEXT.scrollLabel}</span>
             </span>
           </div>
         </a>
