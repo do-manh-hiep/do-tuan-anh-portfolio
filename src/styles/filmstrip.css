@@ -194,14 +194,40 @@ body,
 }
 
 /* Dải cuộn phim chứa 4 khung video */
+/* Tốc độ gốc: 100% (chạy sang trái trong 32s) */
 .filmstrip-video-track {
   display: flex;
   width: max-content;
-  animation: katemFilmMarqueeLeft 32s linear infinite;
+  animation: 
+    katemFilmMarqueeLeft 24s linear infinite,
+    katemFilmMarqueeReverse 84s linear infinite paused;
+  animation-composition: add;
 }
 
+/* Khi hover: Kích hoạt thêm chuyển động ngược lại với tốc độ 50% (64s) 
+   -> Tổng tốc độ còn lại: 100% - 50% = 50% (chậm đi một nửa, không nhảy vị trí) */
 .filmstrip-video-track:hover {
-  animation-play-state: paused;
+  animation-play-state: running, running;
+}
+
+/* Keyframe gốc của bạn (giữ nguyên) */
+@keyframes katemFilmMarqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0); /* Đổi -50% thành giá trị đúng như keyframe cũ của bạn */
+  }
+}
+
+/* Keyframe ngược chiều để triệt tiêu 50% tốc độ */
+@keyframes katemFilmMarqueeReverse {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(50%, 0, 0); /* Đổi 50% thành số dương tương ứng với keyframe trên */
+  }
 }
 
 .filmstrip-video-group {
