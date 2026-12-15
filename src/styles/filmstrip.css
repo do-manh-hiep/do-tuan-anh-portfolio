@@ -1,0 +1,445 @@
+/* Ngăn thanh cuộn ngang mà không cắt mất góc xoay trên/dưới */
+html,
+body,
+.body-wrapper {
+  overflow-x: clip;
+}
+
+/* =========================================================
+   1. DIAGONAL FILMSTRIP MARQUEE (Tông sáng đồng bộ Kate.M)
+   ========================================================= */
+/* Khung Hero chiếm trọn màn hình đầu tiên để đẩy About me xuống dưới hẳn khung nhìn */
+.home-hero-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 48px;
+}
+
+.filmstrip-hero-stage {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: 32px;
+  padding: 110px 0 48px;
+  overflow: visible;
+}
+
+/* Khôi phục độ nghiêng -5.5deg và nền sáng cho Marquee */
+.filmstrip-tilt-band {
+  width: 112%;
+  margin-left: -6%;
+  background-color: #f9f9f9;
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+  padding: 12px 0;
+  transform: rotate(-5.5deg);
+  box-shadow: 0 14px 40px rgba(12, 4, 7, 0.05);
+}
+
+/* Đẩy hẳn mục About me xuống dưới khung nhìn đầu tiên (below the fold) */
+.home-about-section {
+  margin-top: 48px !important;
+}
+
+/* =========================================================
+   SCROLL DOWN INDICATOR (Trượt xuống che SCROLL rồi trượt lên)
+   ========================================================= */
+.katem-scroll-indicator-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 8px;
+  padding-bottom: 28vh;
+}
+
+/* Khung cửa sổ cao 204px tạo chặn trên (y=0) và chặn dưới (y=204px) */
+.katem-scroll-mask {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 32px;
+  height: 204px;
+  overflow: hidden;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Khối thống nhất (204px thanh dọc + 14px khoảng cách + 80px chữ = 298px cố định) */
+.katem-scroll-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 32px;
+  height: 298px;
+  flex-shrink: 0;
+  will-change: transform;
+  animation: katemScrollUnifiedFlow 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Thanh dọc dài 204px: 94px nằm sau chặn trên, 110px lộ ra ở vị trí gốc */
+.katem-scroll-line {
+  display: block;
+  width: 10px;
+  height: 204px;
+  background-color: #0c0407;
+  flex-shrink: 0;
+}
+
+.katem-scroll-label-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 80px;
+  margin-top: 14px;
+  flex-shrink: 0;
+}
+
+.katem-scroll-label {
+  display: inline-block;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #0c0407;
+  line-height: 1;
+  white-space: nowrap;
+  transform: rotate(90deg);
+  transition: opacity 0.25s ease;
+}
+
+.katem-scroll-mask:hover .katem-scroll-label {
+  opacity: 0.65;
+}
+
+/* -94px: vị trí gốc (hiện 110px thanh + SCROLL) -> 0px: trượt xuống 94px che vừa hết SCROLL -> -94px: trượt lên lại */
+@keyframes katemScrollUnifiedFlow {
+  0%,
+  22% {
+    transform: translateY(-94px);
+  }
+  44%,
+  66% {
+    transform: translateY(0px);
+  }
+  88%,
+  100% {
+    transform: translateY(-94px);
+  }
+}
+
+@keyframes katemFilmMarqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes katemFilmMarqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Dải chữ chạy ngang SHOW YOUR BEST */
+.filmstrip-text-track {
+  display: flex;
+  width: max-content;
+  animation: katemFilmMarqueeRight 26s linear infinite;
+  padding: 4px 0;
+}
+
+.filmstrip-text-group {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding-right: 36px;
+}
+
+.filmstrip-marquee-word {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #0c0407;
+  white-space: nowrap;
+}
+
+.filmstrip-marquee-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(12, 4, 7, 0.55);
+}
+
+/* Dải cuộn phim chứa 4 khung video */
+.filmstrip-video-track {
+  display: flex;
+  width: max-content;
+  animation: katemFilmMarqueeLeft 32s linear infinite;
+}
+
+.filmstrip-video-track:hover {
+  animation-play-state: paused;
+}
+
+.filmstrip-video-group {
+  display: flex;
+  align-items: stretch;
+}
+
+.filmstrip-card {
+  width: 390px;
+  flex-shrink: 0;
+  background-color: #f9f9f9;
+  border-right: 12px solid #f9f9f9;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hàng lỗ phim trên & dưới */
+.filmstrip-perforations {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 10px;
+  background-color: #f9f9f9;
+}
+
+.filmstrip-hole {
+  width: 12px;
+  height: 8px;
+  border-radius: 2px;
+  background-color: rgba(12, 4, 7, 0.16);
+}
+
+/* Khung phát video bên trong cuộn phim */
+.filmstrip-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: #ececec;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.filmstrip-frame video {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.filmstrip-frame video {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =========================================================
+   2. MỤC MY WORK (Đồng bộ 100% phong cách thẻ Kate.M)
+   ========================================================= */
+.katem-work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+.katem-work-card {
+  background-color: #f9f9f9;
+  border: 1px solid #e5e5e5;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.katem-work-card:hover {
+  border-color: #0c0407;
+  transform: translateY(-3px);
+}
+
+.katem-work-video-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #0c0407;
+}
+
+.katem-work-video-box video {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.katem-work-card:hover .katem-work-video-box video {
+  transform: scale(1.03);
+}
+
+.katem-work-play-badge {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: rgba(12, 4, 7, 0.86);
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease;
+}
+
+.katem-work-card:hover .katem-work-play-badge {
+  background-color: #0c0407;
+}
+
+.katem-work-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.katem-work-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.katem-work-index {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #4c4c4c;
+}
+
+.katem-work-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #0c0407;
+}
+
+.katem-work-tag {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #4c4c4c;
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+  padding: 4px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Modal xem video phóng to khi bấm vào dự án */
+.katem-video-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: rgba(12, 4, 7, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  backdrop-filter: blur(4px);
+}
+
+.katem-video-modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+
+.katem-video-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding: 0 4px;
+}
+
+.katem-video-modal-close {
+  border: 1px solid #e5e5e5;
+  background-color: #f9f9f9;
+  color: #0c0407;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.katem-video-modal-close:hover {
+  background-color: #0c0407;
+  color: #ffffff;
+}
+
+.katem-video-modal-player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #0c0407;
+}
+
+.katem-video-modal-player video,
+.katem-video-modal-player iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+@media (max-width: 991px) {
+  .filmstrip-card {
+    width: 310px;
+  }
+}
+
+@media (max-width: 767px) {
+  .filmstrip-hero-stage {
+    padding: 36px 0;
+    margin-top: 28px;
+  }
+  .filmstrip-card {
+    width: 260px;
+  }
+  .katem-work-grid {
+    grid-template-columns: 1fr;
+  }
+}
