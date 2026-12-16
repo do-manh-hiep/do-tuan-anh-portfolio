@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import './styles/filmstrip.css';
 import { SEO_CONFIG } from './data';
 import { Navbar } from './components/Navbar';
 import { HeroFilmstripSection } from './components/HeroFilmstripSection';

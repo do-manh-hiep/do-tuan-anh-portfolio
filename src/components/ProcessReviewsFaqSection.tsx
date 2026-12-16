@@ -91,6 +91,10 @@ export function ProcessReviewsFaqSection() {
         </div>
       </section>
 
+      <section id="reviews" className="reviews-section section-margin">
+        {/* Placeholder for reviews section */}
+      </section>
+
       <section id="faq" className="faq-section section-margin">
         <div className="w-layout-blockcontainer global-wrapper w-container">
           <div className="global-padding">

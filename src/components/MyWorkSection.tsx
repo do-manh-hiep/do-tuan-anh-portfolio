@@ -6,9 +6,60 @@ import {
   WORK_UI_LABELS,
   type WorkVideoProject,
 } from '../data';
+import { useAutoVideoPoster } from '../utils/useAutoVideoPoster';
+
+interface WorkProjectCardProps {
+  project: WorkVideoProject;
+  onSelect: (project: WorkVideoProject, isVertical: boolean, poster: string) => void;
+}
+
+function WorkProjectCard({ project, onSelect }: WorkProjectCardProps) {
+  const src = project.mp4Url || project.webmUrl;
+  const { poster, isVertical } = useAutoVideoPoster(src, project.posterUrl);
+
+  return (
+    <article className="katem-work-card" onClick={() => onSelect(project, isVertical, poster)}>
+      <div className={`katem-work-video-box ${isVertical ? 'is-vertical' : ''}`}>
+        {isVertical && poster && (
+          <img
+            className="katem-work-poster-blur"
+            src={poster}
+            alt=""
+            aria-hidden="true"
+            draggable={false}
+          />
+        )}
+
+        {poster && (
+          <img
+            className="katem-work-poster-main"
+            src={poster}
+            alt={project.title}
+            loading="lazy"
+            draggable={false}
+          />
+        )}
+
+        <span className="katem-work-play-badge">{WORK_UI_LABELS.watchButtonLabel}</span>
+      </div>
+
+      <div className="katem-work-meta">
+        <div className="katem-work-title-group">
+          <span className="katem-work-index">{project.number}</span>
+          <h3 className="katem-work-title">{project.title}</h3>
+        </div>
+        <span className="katem-work-tag">{project.category}</span>
+      </div>
+    </article>
+  );
+}
 
 export function MyWorkSection() {
-  const [activeProject, setActiveProject] = useState<WorkVideoProject | null>(null);
+  const [activeModal, setActiveModal] = useState<{
+    project: WorkVideoProject;
+    isVertical: boolean;
+    poster: string;
+  } | null>(null);
 
   return (
     <section id="my-work" className="experience-section section-margin">
@@ -53,78 +104,56 @@ export function MyWorkSection() {
 
             <div className="katem-work-grid">
               {MY_WORK_PROJECTS.map((project) => (
-                <article
+                <WorkProjectCard
                   key={project.id}
-                  className="katem-work-card"
-                  onClick={() => setActiveProject(project)}
-                >
-                  <div className="katem-work-video-box">
-                    <video
-                      poster={project.posterUrl || undefined}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      style={
-                        project.posterUrl
-                          ? { backgroundImage: `url("${project.posterUrl}")` }
-                          : undefined
-                      }
-                    >
-                      {project.mp4Url && <source src={project.mp4Url} type="video/mp4" />}
-                      {project.webmUrl && <source src={project.webmUrl} type="video/webm" />}
-                    </video>
-                    <span className="katem-work-play-badge">{WORK_UI_LABELS.watchButtonLabel}</span>
-                  </div>
-
-                  <div className="katem-work-meta">
-                    <div className="katem-work-title-group">
-                      <span className="katem-work-index">{project.number}</span>
-                      <h3 className="katem-work-title">{project.title}</h3>
-                    </div>
-                    <span className="katem-work-tag">{project.category}</span>
-                  </div>
-                </article>
+                  project={project}
+                  onSelect={(selected, isVertical, poster) =>
+                    setActiveModal({ project: selected, isVertical, poster })
+                  }
+                />
               ))}
             </div>
           </div>
         </div>
       </div>
 
-      {activeProject && (
+      {activeModal && (
         <div
           className="katem-video-modal-backdrop"
-          onClick={() => setActiveProject(null)}
+          onClick={() => setActiveModal(null)}
           role="dialog"
           aria-modal="true"
         >
           <div className="katem-video-modal-box" onClick={(e) => e.stopPropagation()}>
             <div className="katem-video-modal-header">
               <div className="katem-work-title-group">
-                <span className="katem-work-index">{activeProject.number}</span>
-                <strong className="katem-work-title">{activeProject.title}</strong>
+                <span className="katem-work-index">{activeModal.project.number}</span>
+                <strong className="katem-work-title">{activeModal.project.title}</strong>
               </div>
               <button
                 type="button"
                 className="katem-video-modal-close"
-                onClick={() => setActiveProject(null)}
+                onClick={() => setActiveModal(null)}
               >
                 {WORK_UI_LABELS.closeButtonLabel}
               </button>
             </div>
 
-            <div className="katem-video-modal-player">
-              {activeProject.youtubeEmbedUrl ? (
+            <div
+              className={`katem-video-modal-player ${activeModal.isVertical ? 'is-vertical' : ''}`}
+            >
+              {activeModal.project.youtubeEmbedUrl ? (
                 <iframe
-                  src={activeProject.youtubeEmbedUrl}
-                  title={activeProject.title}
+                  src={activeModal.project.youtubeEmbedUrl}
+                  title={activeModal.project.title}
                   allow="autoplay; fullscreen"
                   allowFullScreen
                 />
               ) : (
                 <video
-                  src={activeProject.mp4Url}
-                  poster={activeProject.posterUrl || undefined}
+                  key={activeModal.project.mp4Url || activeModal.project.webmUrl}
+                  src={activeModal.project.mp4Url || activeModal.project.webmUrl}
+                  poster={activeModal.poster || undefined}
                   controls
                   autoPlay
                   playsInline

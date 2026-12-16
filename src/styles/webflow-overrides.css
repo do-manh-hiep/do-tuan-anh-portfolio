@@ -115,14 +115,10 @@
   }
 }
 
-.outline-text {
-  -webkit-text-stroke-width: 1px;
-  -webkit-text-stroke-color: #939393;
-}
-
+.outline-text,
 .outline-hero-1 {
   -webkit-text-stroke-width: 1px;
-  -webkit-text-stroke-color: #9e8541;
+  -webkit-text-stroke-color: var(--ink-outline);
 }
 
 /* Sửa lỗi video bị chìm dưới lớp nền tối trong React */

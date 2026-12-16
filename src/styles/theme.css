@@ -1,0 +1,116 @@
+/* =========================================================
+   THEME TOKENS — MẶC ĐỊNH: LIGHT EDITORIAL
+   ========================================================= */
+:root {
+  /* 1. Phông chữ & Cỡ chữ */
+  --font-sans: 'Inter', sans-serif;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 18px;
+  --text-brand: 22px;
+
+  /* 2. Bảng màu nền & bề mặt */
+  --bg-page: #ffffff;
+  --bg-surface: #f9f9f9;
+  --bg-surface-alt: #ececec;
+  --bg-surface-elevated: #ffffff;
+  --bg-inverse: #0c0407;
+
+  /* 3. Bảng màu chữ & viền chữ */
+  --ink-primary: #0c0407;
+  --ink-secondary: #4c4c4c;
+  --ink-inverse: #ffffff;
+  --ink-outline: rgba(12, 4, 7, 0.55);
+
+  /* 4. Đường viền, lỗ phim & lớp phủ */
+  --border-subtle: #e5e5e5;
+  --border-strong: #0c0407;
+  --film-hole-bg: rgba(12, 4, 7, 0.16);
+  --overlay-backdrop: rgba(12, 4, 7, 0.82);
+  --badge-bg: rgba(12, 4, 7, 0.86);
+  --badge-bg-hover: #0c0407;
+
+  /* 5. Bo góc & Bóng đổ */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-band: 0 14px 40px rgba(12, 4, 7, 0.05);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.35);
+
+  /* 6. Họa tiết nền SVG (.bg-art) */
+  --pattern-image: url('../assets/5fa419786340470b003d601d_Group.svg');
+  --pattern-filter: invert(1) grayscale(1) brightness(2.95);
+  --pattern-opacity: 0.22;
+  --pattern-mask: linear-gradient(to bottom, transparent 0%, black 14%, black 100%);
+
+  /* 7. Tốc độ & Kích thước Filmstrip */
+  --film-text-duration: 54s;          /* Giảm tốc dòng chữ SHOW YOUR BEST (số càng lớn càng chậm) */
+  --film-video-duration: 28s;         /* Tốc độ chạy dải poster */
+  --film-video-reverse-duration: 84s; /* Giảm tốc khi di chuột vào */
+  --film-frame-height: 245px;
+  --film-frame-height-tablet: 195px;
+  --film-frame-height-mobile: 165px;
+  --film-card-gap: 12px;
+  --film-hole-w: 12px;
+  --film-hole-h: 8px;
+  --film-hole-gap: 16px;
+  --film-perf-pad-y: 9px;
+
+  /* 8. Lưới My Work, Ambient Blur & Modal */
+  --work-columns: 2;
+  --work-aspect: 16 / 10;
+  --video-ambient-blur: 24px;
+  --video-ambient-brightness: 0.72;
+  --video-ambient-scale: 1.22;
+  --modal-max-width: 960px;
+  --modal-video-max-w: 88vw;
+  --modal-video-max-h: 80vh;
+  --modal-iframe-aspect: 16 / 9;
+  --modal-iframe-aspect-vertical: 9 / 16;
+}
+
+/* =========================================================
+   PRESET 2: WARM EDITORIAL (<html data-theme="warm">)
+   ========================================================= */
+[data-theme="warm"] {
+  --bg-page: #faf8f5;
+  --bg-surface: #f2ede4;
+  --bg-surface-alt: #e6dfd5;
+  --bg-surface-elevated: #faf8f5;
+  --bg-inverse: #1c1917;
+  --ink-primary: #1c1917;
+  --ink-secondary: #57534e;
+  --ink-inverse: #faf8f5;
+  --ink-outline: rgba(28, 25, 23, 0.5);
+  --border-subtle: #e2dad0;
+  --border-strong: #1c1917;
+  --film-hole-bg: rgba(28, 25, 23, 0.16);
+  --pattern-filter: invert(1) sepia(0.18) brightness(2.85);
+  --pattern-opacity: 0.26;
+}
+
+/* =========================================================
+   PRESET 3: DARK EDITORIAL (<html data-theme="dark">)
+   ========================================================= */
+[data-theme="dark"] {
+  --bg-page: #0c0c0e;
+  --bg-surface: #16161a;
+  --bg-surface-alt: #1f1f24;
+  --bg-surface-elevated: #1c1c21;
+  --bg-inverse: #f4f4f5;
+  --ink-primary: #f4f4f5;
+  --ink-secondary: #a1a1aa;
+  --ink-inverse: #0c0c0e;
+  --ink-outline: rgba(244, 244, 245, 0.45);
+  --border-subtle: #27272a;
+  --border-strong: #f4f4f5;
+  --film-hole-bg: rgba(244, 244, 245, 0.18);
+  --shadow-band: 0 18px 44px rgba(0, 0, 0, 0.45);
+  --badge-bg: rgba(12, 4, 7, 0.86);
+  --badge-bg-hover: #0c0407;
+  --pattern-filter: none;
+  --pattern-opacity: 0.18;
+}

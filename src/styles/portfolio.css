@@ -1,0 +1,571 @@
+/* =========================================================
+   NỀN TRANG & HỌA TIẾT CỐ ĐỊNH
+   ========================================================= */
+html,
+body,
+.body-wrapper {
+  overflow-x: clip;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+}
+
+.body-wrapper {
+  position: relative;
+  isolation: isolate;
+}
+
+.bg-art {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--pattern-image);
+  background-position: 50% 50%;
+  background-size: cover;
+  background-repeat: repeat-x;
+  filter: var(--pattern-filter);
+  opacity: var(--pattern-opacity);
+  -webkit-mask-image: var(--pattern-mask);
+  mask-image: var(--pattern-mask);
+}
+
+.bg-art::before,
+.bg-art::after {
+  content: none !important;
+}
+
+.body-wrapper > section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Header text nickname */
+.katem-brand-nickname {
+  font-family: var(--font-sans);
+  font-size: var(--text-brand);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink-primary);
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* =========================================================
+   1. DIAGONAL FILMSTRIP MARQUEE (TỰ CO GIÃN THEO TỈ LỆ VIDEO)
+   ========================================================= */
+.home-hero-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 48px;
+}
+
+.filmstrip-hero-stage {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: 32px;
+  padding: 110px 0 48px;
+  overflow: visible;
+}
+
+.filmstrip-tilt-band {
+  width: 112%;
+  margin-left: -6%;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 12px 0;
+  transform: rotate(-5.5deg);
+  box-shadow: var(--shadow-band);
+}
+
+.home-about-section {
+  margin-top: 48px !important;
+}
+
+/* =========================================================
+   SCROLL DOWN INDICATOR
+   ========================================================= */
+.katem-scroll-indicator-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 8px;
+  padding-bottom: 28vh;
+}
+
+.katem-scroll-mask {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 32px;
+  height: 204px;
+  overflow: hidden;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.katem-scroll-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 32px;
+  height: 298px;
+  flex-shrink: 0;
+  will-change: transform;
+  animation: katemScrollUnifiedFlow 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.katem-scroll-line {
+  display: block;
+  width: 10px;
+  height: 204px;
+  background-color: var(--ink-primary);
+  flex-shrink: 0;
+}
+
+.katem-scroll-label-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 80px;
+  margin-top: 14px;
+  flex-shrink: 0;
+}
+
+.katem-scroll-label {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  line-height: 1;
+  white-space: nowrap;
+  transform: rotate(90deg);
+  transition: opacity 0.25s ease;
+}
+
+.katem-scroll-mask:hover .katem-scroll-label {
+  opacity: 0.65;
+}
+
+@keyframes katemScrollUnifiedFlow {
+  0%,
+  22% {
+    transform: translateY(-94px);
+  }
+  44%,
+  66% {
+    transform: translateY(0px);
+  }
+  88%,
+  100% {
+    transform: translateY(-94px);
+  }
+}
+
+@keyframes katemFilmMarqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-25%, 0, 0);
+  }
+}
+
+@keyframes katemFilmMarqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes katemFilmMarqueeReverse {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(25%, 0, 0);
+  }
+}
+
+/* Dải chữ chạy ngang SHOW YOUR BEST */
+.filmstrip-text-track {
+  display: flex;
+  width: max-content;
+  animation: katemFilmMarqueeRight 26s linear infinite;
+  padding: 4px 0;
+}
+
+.filmstrip-text-group {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding-right: 36px;
+}
+
+.filmstrip-marquee-word {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.filmstrip-marquee-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ink-outline);
+}
+
+/* Dải lỗ đục độc lập chạy xuyên suốt mép trên/dưới dải băng */
+.filmstrip-perforations {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--film-perf-pad-y) 0;
+  background-color: var(--bg-surface);
+  display: flex;
+  align-items: center;
+}
+
+.filmstrip-perforations::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: var(--film-hole-h);
+  background-image: linear-gradient(
+    to right,
+    var(--film-hole-bg) var(--film-hole-w),
+    transparent var(--film-hole-w)
+  );
+  background-size: calc(var(--film-hole-w) + var(--film-hole-gap)) var(--film-hole-h);
+  background-repeat: repeat-x;
+  background-position: left center;
+}
+
+/* Dải cuộn phim chứa video bất kỳ tỉ lệ */
+.filmstrip-video-track {
+  display: flex;
+  width: max-content;
+  animation:
+    katemFilmMarqueeLeft 18s linear infinite,
+    katemFilmMarqueeReverse 64s linear infinite paused;
+  animation-composition: add;
+}
+
+.filmstrip-video-track:hover {
+  animation-play-state: running, running;
+}
+
+.filmstrip-video-group {
+  display: flex;
+  align-items: stretch;
+}
+
+.filmstrip-card {
+  width: fit-content;
+  flex-shrink: 0;
+  background-color: var(--bg-surface);
+  border-right: var(--film-card-gap) solid var(--bg-surface);
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.filmstrip-frame {
+  position: relative;
+  height: var(--film-frame-height);
+  width: auto;
+  display: inline-flex;
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.filmstrip-frame video {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =========================================================
+   2. WORKING PROCESS (Cân bằng đường kẻ ngang 2 cột)
+   ========================================================= */
+.working-process-section-wrappar {
+  align-items: stretch !important;
+}
+
+.working-process-step-card,
+.working-proces-step-wrapper {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.working-process-step-card-wrapper {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-bottom: 24px;
+}
+
+.working-process-underline {
+  margin-top: auto !important;
+  width: 100%;
+  background-color: var(--border-subtle);
+}
+
+/* =========================================================
+   3. MỤC MY WORK (Trộn video ngang & dọc với Ambient Blur)
+   ========================================================= */
+.katem-work-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--work-columns), minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+.katem-work-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.katem-work-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+}
+
+.katem-work-video-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--work-aspect);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--bg-inverse);
+}
+
+/* Video ngang mặc định */
+.katem-work-video-box > video:not(.katem-work-video-blur) {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+/* Video dọc: lớp chính sắc nét nằm giữa */
+.katem-work-video-box.is-vertical > video:not(.katem-work-video-blur) {
+  object-fit: contain;
+}
+
+/* Video dọc: lớp nền mờ đồng bộ 2 bên (Ambient Blur) */
+.katem-work-video-blur {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(var(--video-ambient-blur)) brightness(var(--video-ambient-brightness));
+  transform: scale(var(--video-ambient-scale));
+  pointer-events: none;
+}
+
+.katem-work-card:hover .katem-work-video-box > video:not(.katem-work-video-blur) {
+  transform: scale(1.03);
+}
+
+.katem-work-play-badge {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--badge-bg);
+  color: var(--ink-inverse);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease;
+}
+
+.katem-work-card:hover .katem-work-play-badge {
+  background-color: var(--badge-bg-hover);
+}
+
+.katem-work-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.katem-work-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.katem-work-index {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  color: var(--ink-secondary);
+}
+
+.katem-work-title {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.katem-work-tag {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   4. MODAL PHÓNG TO (TỰ ÔM KHÍT ĐÚNG TỈ LỆ VIDEO BẤT KỲ)
+   ========================================================= */
+.katem-video-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: var(--overlay-backdrop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  backdrop-filter: blur(4px);
+}
+
+.katem-video-modal-box {
+  position: relative;
+  width: fit-content;
+  max-width: min(92vw, var(--modal-max-width));
+  background-color: var(--bg-surface-elevated);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-modal);
+}
+
+.katem-video-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding: 0 4px;
+  color: var(--ink-primary);
+}
+
+.katem-video-modal-close {
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.katem-video-modal-close:hover {
+  background-color: var(--bg-inverse);
+  color: var(--ink-inverse);
+}
+
+.katem-video-modal-player {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--bg-inverse);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Thẻ <video> tự giữ đúng tỉ lệ nguyên bản (ngang, vuông hoặc dọc) */
+.katem-video-modal-player video {
+  width: auto;
+  height: auto;
+  max-width: var(--modal-video-max-w);
+  max-height: var(--modal-video-max-h);
+  display: block;
+}
+
+/* Dự phòng nếu nhúng link iframe (YouTube/Vimeo) */
+.katem-video-modal-player iframe {
+  width: var(--modal-video-max-w);
+  max-width: 100%;
+  aspect-ratio: var(--modal-iframe-aspect);
+  border: 0;
+  display: block;
+}
+
+.katem-video-modal-player.is-vertical iframe {
+  width: auto;
+  height: var(--modal-video-max-h);
+  aspect-ratio: var(--modal-iframe-aspect-vertical);
+}
+
+@media (max-width: 991px) {
+  .filmstrip-frame {
+    height: var(--film-frame-height-tablet);
+  }
+}
+
+@media (max-width: 767px) {
+  .filmstrip-hero-stage {
+    padding: 36px 0;
+    margin-top: 28px;
+  }
+  .filmstrip-frame {
+    height: var(--film-frame-height-mobile);
+  }
+  .katem-work-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -46,6 +46,7 @@ export function Navbar() {
                   </a>
                 ))}
               </div>
+
               <a href={HEADER_CONFIG.ctaHref} className="button-normal-black-wrapper-2 w-inline-block">
                 <div className="button-normal-black-text-2 text-sm text-weight-medium-2 text-style-no_wrap text-color-white-2">
                   {HEADER_CONFIG.ctaLabel}

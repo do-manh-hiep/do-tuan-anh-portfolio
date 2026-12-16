@@ -30,6 +30,7 @@ export const NAV_LINKS: NavLinkItem[] = [
   { label: 'About', href: '#about-section' },
   { label: 'Services', href: '#home-services' },
   { label: 'My work', href: '#my-work' },
+  { label: 'Reviews', href: '#reviews' },
   { label: 'FAQ', href: '#faq' },
 ];
 

@@ -1,17 +1,8 @@
-import { HERO_MARQUEE_TEXT, MARQUEE_VIDEOS } from '../data';
+import { HERO_MARQUEE_TEXT, MARQUEE_VIDEOS, type MarqueeVideoItem } from '../data';
+import { useAutoVideoPoster } from '../utils/useAutoVideoPoster';
 
-const PERFORATION_HOLES = Array.from({ length: 12 });
 const TEXT_REPEATS = Array.from({ length: 8 });
-
-function FilmPerforations() {
-  return (
-    <div className="filmstrip-perforations">
-      {PERFORATION_HOLES.map((_, idx) => (
-        <span key={idx} className="filmstrip-hole" />
-      ))}
-    </div>
-  );
-}
+const TRACK_COPIES = Array.from({ length: 8 });
 
 function FilmTextRow() {
   return (
@@ -30,6 +21,19 @@ function FilmTextRow() {
   );
 }
 
+function FilmstripPosterCard({ item }: { item: MarqueeVideoItem }) {
+  const src = item.mp4Url || item.webmUrl;
+  const { poster, aspectRatio } = useAutoVideoPoster(src, item.posterUrl);
+
+  return (
+    <div className="filmstrip-card">
+      <div className="filmstrip-frame" style={{ aspectRatio }}>
+        {poster && <img src={poster} alt="" loading="lazy" draggable={false} />}
+      </div>
+    </div>
+  );
+}
+
 export function HeroFilmstripSection() {
   return (
     <section className="home-hero-section">
@@ -37,39 +41,28 @@ export function HeroFilmstripSection() {
       <div className="filmstrip-hero-stage">
         <div className="filmstrip-tilt-band">
           <FilmTextRow />
+
+          {/* Hàng lỗ đục độc lập phía trên chạy xuyên suốt */}
+          <div className="filmstrip-perforations" aria-hidden="true" />
+
           <div className="filmstrip-video-track">
-            {[0, 1].map((trackIdx) => (
+            {TRACK_COPIES.map((_, trackIdx) => (
               <div key={trackIdx} className="filmstrip-video-group">
                 {MARQUEE_VIDEOS.map((item) => (
-                  <div key={`${trackIdx}-${item.id}`} className="filmstrip-card">
-                    <FilmPerforations />
-                    <div className="filmstrip-frame">
-                      <video
-                        id={item.videoIds[trackIdx]}
-                        poster={item.posterUrl || undefined}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        style={
-                          item.posterUrl ? { backgroundImage: `url("${item.posterUrl}")` } : undefined
-                        }
-                      >
-                        {item.mp4Url && <source src={item.mp4Url} type="video/mp4" />}
-                        {item.webmUrl && <source src={item.webmUrl} type="video/webm" />}
-                      </video>
-                    </div>
-                    <FilmPerforations />
-                  </div>
+                  <FilmstripPosterCard key={`${trackIdx}-${item.id}`} item={item} />
                 ))}
               </div>
             ))}
           </div>
+
+          {/* Hàng lỗ đục độc lập phía dưới chạy xuyên suốt */}
+          <div className="filmstrip-perforations" aria-hidden="true" />
+
           <FilmTextRow />
         </div>
       </div>
 
-      {/* Thanh chỉ dẫn SCROLL: khối thống nhất di chuyển giữa chặn trên và chặn dưới */}
+      {/* Thanh chỉ dẫn SCROLL */}
       <div className="katem-scroll-indicator-wrap">
         <a href="#about-section" className="katem-scroll-mask" aria-label="Scroll to About me">
           <div className="katem-scroll-unit">
