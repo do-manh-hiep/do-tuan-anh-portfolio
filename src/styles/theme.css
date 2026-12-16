@@ -47,8 +47,8 @@
   --pattern-mask: linear-gradient(to bottom, transparent 0%, black 14%, black 100%);
 
   /* 7. Tốc độ & Kích thước Filmstrip */
-  --film-text-duration: 54s;          /* Giảm tốc dòng chữ SHOW YOUR BEST (số càng lớn càng chậm) */
-  --film-video-duration: 28s;         /* Tốc độ chạy dải poster */
+  --film-text-duration: 100s;          /* Giảm tốc dòng chữ SHOW YOUR BEST (số càng lớn càng chậm) */
+  --film-video-duration: 24s;         /* Tốc độ chạy dải poster */
   --film-video-reverse-duration: 84s; /* Giảm tốc khi di chuột vào */
   --film-frame-height: 245px;
   --film-frame-height-tablet: 195px;

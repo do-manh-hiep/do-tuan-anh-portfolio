@@ -1,4 +1,5 @@
 import { HEADER_CONFIG, NAV_LINKS, SITE_ASSETS } from '../data';
+import { ThemeSwitcher } from './ThemeSwitcher';
 
 export function Navbar() {
   return (
@@ -47,25 +48,28 @@ export function Navbar() {
                 ))}
               </div>
 
-              <a href={HEADER_CONFIG.ctaHref} className="button-normal-black-wrapper-2 w-inline-block">
-                <div className="button-normal-black-text-2 text-sm text-weight-medium-2 text-style-no_wrap text-color-white-2">
-                  {HEADER_CONFIG.ctaLabel}
-                </div>
-                <div className="button-normal-white-arrow-block-2">
-                  <img
-                    loading="lazy"
-                    src={SITE_ASSETS.arrowBlackUrl}
-                    alt="Arrow"
-                    className="button-normal-black-arrow-image-black-2"
-                  />
-                  <img
-                    loading="lazy"
-                    src={SITE_ASSETS.arrowWhiteUrl}
-                    alt="Arrow"
-                    className="button-normal-black-arrow-image-white-2"
-                  />
-                </div>
-              </a>
+              <div className="katem-nav-right-actions">
+                <ThemeSwitcher />
+                <a href={HEADER_CONFIG.ctaHref} className="button-normal-black-wrapper-2 w-inline-block">
+                  <div className="button-normal-black-text-2 text-sm text-weight-medium-2 text-style-no_wrap text-color-white-2">
+                    {HEADER_CONFIG.ctaLabel}
+                  </div>
+                  <div className="button-normal-white-arrow-block-2">
+                    <img
+                      loading="lazy"
+                      src={SITE_ASSETS.arrowBlackUrl}
+                      alt="Arrow"
+                      className="button-normal-black-arrow-image-black-2"
+                    />
+                    <img
+                      loading="lazy"
+                      src={SITE_ASSETS.arrowWhiteUrl}
+                      alt="Arrow"
+                      className="button-normal-black-arrow-image-white-2"
+                    />
+                  </div>
+                </a>
+              </div>
             </nav>
             <div className="menu-button w-nav-button">
               <div className="icon-2 w-icon-nav-menu" />

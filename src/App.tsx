@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
 import { SEO_CONFIG } from './data';
 import { Navbar } from './components/Navbar';
-import { HeroFilmstripSection } from './components/HeroFilmstripSection';
+import { HeroSection } from './components/HeroSection';
 import { AboutAndServicesSection } from './components/AboutAndServicesSection';
+import { ExperienceAndNumbersSection } from './components/ExperienceAndNumbersSection';
 import { MyWorkSection } from './components/MyWorkSection';
-import { ProcessReviewsFaqSection } from './components/ProcessReviewsFaqSection';
+import { ProcessFaqSection } from './components/ProcessFaqSection';
 import { FooterContactSection } from './components/FooterContactSection';
 
 declare global {
@@ -97,10 +98,11 @@ export function App() {
     <div id="top" className="body-wrapper">
       <div className="bg-art" aria-hidden="true" />
       <Navbar />
-      <HeroFilmstripSection />
+      <HeroSection />
       <AboutAndServicesSection />
+      <ExperienceAndNumbersSection />
       <MyWorkSection />
-      <ProcessReviewsFaqSection />
+      <ProcessFaqSection />
       <FooterContactSection />
     </div>
   );

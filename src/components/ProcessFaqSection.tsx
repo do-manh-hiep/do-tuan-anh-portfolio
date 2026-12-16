@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FAQ_DATA, SITE_ASSETS, WORKING_PROCESS_DATA } from '../data';
 
-export function ProcessReviewsFaqSection() {
+export function ProcessFaqSection() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
   const toggleFaq = (idx: number) => {

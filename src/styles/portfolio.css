@@ -1,5 +1,5 @@
 /* =========================================================
-   NỀN TRANG & HỌA TIẾT CỐ ĐỊNH
+   NỀN TRANG & HỌA TIẾT CỐ ĐỊNH + ĐỒNG BỘ MÀU TOÀN TRANG
    ========================================================= */
 html,
 body,
@@ -8,11 +8,133 @@ body,
   background-color: var(--bg-page);
   color: var(--ink-primary);
   font-family: var(--font-sans);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .body-wrapper {
   position: relative;
   isolation: isolate;
+}
+
+/* Navbar đồng bộ màu nền & chữ theo theme */
+.navbar,
+.navbar.w-nav,
+.w-nav-overlay {
+  background-color: var(--bg-page) !important;
+  position: relative;
+  z-index: 100;
+  transition: background-color 0.25s ease;
+}
+
+.logo-link {
+  flex-shrink: 0;
+}
+
+/* Đồng bộ toàn bộ class chữ Webflow (bao gồm hậu tố -2, -3) */
+[data-theme="dark"] [class*="text-color-black-900"],
+[data-theme="dark"] .nav-footer-text-block-2,
+[data-theme="dark"] .nav-link,
+[data-theme="dark"] .w-nav-link,
+[data-theme="dark"] .w-icon-nav-menu,
+[data-theme="warm"] [class*="text-color-black-900"],
+[data-theme="warm"] .nav-footer-text-block-2 {
+  color: var(--ink-primary) !important;
+}
+
+[data-theme="dark"] [class*="text-color-black-600"],
+[data-theme="dark"] [class*="text-color-black-700"],
+[data-theme="dark"] [class*="text-color-gray"] {
+  color: var(--ink-secondary) !important;
+}
+
+/* Nút phụ viền trắng (Get in Touch, See My Work, Start a Project, Ask a Question) */
+[data-theme="dark"] .button-normal-white-wrapper-2,
+[data-theme="warm"] .button-normal-white-wrapper-2 {
+  background-color: var(--bg-surface-elevated) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+[data-theme="dark"] .button-normal-white-text-2,
+[data-theme="warm"] .button-normal-white-text-2 {
+  color: var(--ink-primary) !important;
+}
+
+[data-theme="dark"] .button-white-arrow-image-black-2 {
+  filter: invert(1);
+}
+
+/* Nút chính Contact Me */
+[data-theme="dark"] .button-normal-black-wrapper-2,
+[data-theme="warm"] .button-normal-black-wrapper-2 {
+  background-color: var(--bg-inverse) !important;
+  border-color: var(--bg-inverse) !important;
+}
+
+[data-theme="dark"] .button-normal-black-text-2,
+[data-theme="dark"] .button-normal-black-wrapper-2 [class*="text-color-white"],
+[data-theme="warm"] .button-normal-black-text-2,
+[data-theme="warm"] .button-normal-black-wrapper-2 [class*="text-color-white"] {
+  color: var(--ink-inverse) !important;
+}
+
+[data-theme="dark"] .button-normal-black-wrapper-2 .button-normal-black-arrow-image-white-2 {
+  filter: invert(1);
+}
+
+/* Sửa 4 thẻ ở mục Why choose me? không còn bị nền trắng trên nền tối */
+[data-theme="dark"] [data-w-id="e62a77d9-c86d-abba-0650-e7e8e7fc1a38"],
+[data-theme="dark"] [data-w-id="e62a77d9-c86d-abba-0650-e7e8e7fc1a45"],
+[data-theme="dark"] [data-w-id="e62a77d9-c86d-abba-0650-e7e8e7fc1a52"],
+[data-theme="dark"] [data-w-id="e62a77d9-c86d-abba-0650-e7e8e7fc1a61"],
+[data-theme="warm"] [data-w-id="e62a77d9-c86d-abba-0650-e7e8e7fc1a38"],
+[data-theme="warm"] [data-w-id="e62a77d9-c86d-abba-0650-e7e8e7fc1a45"],
+[data-theme="warm"] [data-w-id="e62a77d9-c86d-abba-0650-e7e8e7fc1a52"],
+[data-theme="warm"] [data-w-id="e62a77d9-c86d-abba-0650-e7e8e7fc1a61"] {
+  background-color: var(--bg-surface) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+/* Đường kẻ ngang & dấu + ở Services, Working process, FAQ */
+[data-theme="dark"] [class*="line"],
+[data-theme="dark"] [class*="divider"],
+[data-theme="dark"] [class*="underline"] {
+  background-color: var(--border-subtle) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+[data-theme="dark"] [class*="faq"] img,
+[data-theme="dark"] [class*="faq"] svg {
+  filter: invert(1);
+}
+
+/* Form liên hệ & Footer trong chế độ Dark / Warm */
+[data-theme="dark"] .w-input,
+[data-theme="dark"] .w-select,
+[data-theme="warm"] .w-input,
+[data-theme="warm"] .w-select {
+  background-color: var(--bg-surface) !important;
+  color: var(--ink-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+[data-theme="dark"] .w-input::placeholder,
+[data-theme="warm"] .w-input::placeholder {
+  color: var(--ink-secondary) !important;
+  opacity: 0.85;
+}
+
+[data-theme="dark"] input[type="submit"],
+[data-theme="dark"] .w-button[type="submit"],
+[data-theme="warm"] input[type="submit"],
+[data-theme="warm"] .w-button[type="submit"] {
+  background-color: var(--bg-inverse) !important;
+  color: var(--ink-inverse) !important;
+  border-color: var(--bg-inverse) !important;
+}
+
+[data-theme="dark"] [class*="footer"] a,
+[data-theme="warm"] [class*="footer"] a {
+  color: var(--ink-primary) !important;
 }
 
 .bg-art {
@@ -49,13 +171,122 @@ body,
   font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--ink-primary);
-  line-height: 1;
+  line-height: 1.1;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
 }
 
 /* =========================================================
-   1. DIAGONAL FILMSTRIP MARQUEE (TỰ CO GIÃN THEO TỈ LỆ VIDEO)
+   CỤM HÀNH ĐỘNG PHẢI HEADER & DROPDOWN CHỌN THEME
+   ========================================================= */
+.katem-nav-right-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.katem-theme-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.katem-theme-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.katem-theme-trigger:hover {
+  border-color: var(--border-strong);
+}
+
+.katem-theme-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  flex-shrink: 0;
+}
+
+.katem-theme-chevron {
+  color: var(--ink-secondary);
+  transition: transform 0.2s ease;
+}
+
+.katem-theme-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.katem-theme-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 156px;
+  padding: 6px;
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-dropdown);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 1000;
+}
+
+.katem-theme-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.katem-theme-option:hover {
+  background-color: var(--bg-surface-alt);
+}
+
+.katem-theme-option.is-selected {
+  background-color: var(--bg-surface);
+  font-weight: 600;
+}
+
+.katem-theme-option-label {
+  flex: 1;
+}
+
+.katem-theme-check {
+  font-size: 12px;
+  color: var(--ink-primary);
+}
+
+/* =========================================================
+   1. DIAGONAL FILMSTRIP MARQUEE (CHỈ POSTER, KHÔNG KHOẢNG TRỐNG)
    ========================================================= */
 .home-hero-section {
   min-height: 100vh;
@@ -179,7 +410,7 @@ body,
     transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translate3d(-25%, 0, 0);
+    transform: translate3d(-12.5%, 0, 0);
   }
 }
 
@@ -197,7 +428,7 @@ body,
     transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translate3d(25%, 0, 0);
+    transform: translate3d(12.5%, 0, 0);
   }
 }
 
@@ -205,7 +436,7 @@ body,
 .filmstrip-text-track {
   display: flex;
   width: max-content;
-  animation: katemFilmMarqueeRight 26s linear infinite;
+  animation: katemFilmMarqueeRight var(--film-text-duration, 54s) linear infinite;
   padding: 4px 0;
 }
 
@@ -257,13 +488,13 @@ body,
   background-position: left center;
 }
 
-/* Dải cuộn phim chứa video bất kỳ tỉ lệ */
+/* Dải cuộn phim chứa poster */
 .filmstrip-video-track {
   display: flex;
   width: max-content;
   animation:
-    katemFilmMarqueeLeft 18s linear infinite,
-    katemFilmMarqueeReverse 64s linear infinite paused;
+    katemFilmMarqueeLeft var(--film-video-duration, 28s) linear infinite,
+    katemFilmMarqueeReverse var(--film-video-reverse-duration, 84s) linear infinite paused;
   animation-composition: add;
 }
 
@@ -296,7 +527,7 @@ body,
   overflow: hidden;
 }
 
-.filmstrip-frame video {
+.filmstrip-frame img {
   position: relative;
   z-index: 1;
   width: 100%;
@@ -335,7 +566,7 @@ body,
 }
 
 /* =========================================================
-   3. MỤC MY WORK (Trộn video ngang & dọc với Ambient Blur)
+   3. MỤC MY WORK (Poster tĩnh + Ambient Blur hai bên cho ảnh dọc)
    ========================================================= */
 .katem-work-grid {
   display: grid;
@@ -370,8 +601,7 @@ body,
   background-color: var(--bg-inverse);
 }
 
-/* Video ngang mặc định */
-.katem-work-video-box > video:not(.katem-work-video-blur) {
+.katem-work-poster-main {
   position: relative;
   z-index: 2;
   width: 100%;
@@ -381,25 +611,23 @@ body,
   transition: transform 0.4s ease;
 }
 
-/* Video dọc: lớp chính sắc nét nằm giữa */
-.katem-work-video-box.is-vertical > video:not(.katem-work-video-blur) {
+.katem-work-video-box.is-vertical .katem-work-poster-main {
   object-fit: contain;
 }
 
-/* Video dọc: lớp nền mờ đồng bộ 2 bên (Ambient Blur) */
-.katem-work-video-blur {
+.katem-work-poster-blur {
   position: absolute;
   inset: 0;
   z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: blur(var(--video-ambient-blur)) brightness(var(--video-ambient-brightness));
-  transform: scale(var(--video-ambient-scale));
+  filter: blur(var(--video-ambient-blur, 24px)) brightness(var(--video-ambient-brightness, 0.72));
+  transform: scale(var(--video-ambient-scale, 1.22));
   pointer-events: none;
 }
 
-.katem-work-card:hover .katem-work-video-box > video:not(.katem-work-video-blur) {
+.katem-work-card:hover .katem-work-poster-main {
   transform: scale(1.03);
 }
 
@@ -414,7 +642,7 @@ body,
   padding: 8px 14px;
   border-radius: var(--radius-pill);
   background-color: var(--badge-bg);
-  color: var(--ink-inverse);
+  color: #ffffff;
   font-family: var(--font-sans);
   font-size: var(--text-xs);
   font-weight: 500;
@@ -464,7 +692,7 @@ body,
 }
 
 /* =========================================================
-   4. MODAL PHÓNG TO (TỰ ÔM KHÍT ĐÚNG TỈ LỆ VIDEO BẤT KỲ)
+   4. MODAL PHÓNG TO (PHÁT VIDEO ĐÚNG TỈ LỆ KHI CLICK)
    ========================================================= */
 .katem-video-modal-backdrop {
   position: fixed;
@@ -483,6 +711,7 @@ body,
   width: fit-content;
   max-width: min(92vw, var(--modal-max-width));
   background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 16px;
   box-shadow: var(--shadow-modal);
@@ -521,13 +750,12 @@ body,
   max-width: 100%;
   border-radius: var(--radius-md);
   overflow: hidden;
-  background-color: var(--bg-inverse);
+  background-color: #0c0407;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Thẻ <video> tự giữ đúng tỉ lệ nguyên bản (ngang, vuông hoặc dọc) */
 .katem-video-modal-player video {
   width: auto;
   height: auto;
@@ -536,7 +764,6 @@ body,
   display: block;
 }
 
-/* Dự phòng nếu nhúng link iframe (YouTube/Vimeo) */
 .katem-video-modal-player iframe {
   width: var(--modal-video-max-w);
   max-width: 100%;
@@ -555,6 +782,13 @@ body,
   .filmstrip-frame {
     height: var(--film-frame-height-tablet);
   }
+  .katem-nav-right-actions {
+    margin-top: 12px;
+  }
+  .katem-theme-menu {
+    left: 0;
+    right: auto;
+  }
 }
 
 @media (max-width: 767px) {
@@ -568,4 +802,9 @@ body,
   .katem-work-grid {
     grid-template-columns: 1fr;
   }
+}
+/* Căn khung ảnh chân dung ở Hero Card giữa để không bị cắt phần đầu */
+.home-hero-image-card-wrapper-02 .home-hero-card-image {
+  object-fit: cover;
+  object-position: center 18%;
 }
