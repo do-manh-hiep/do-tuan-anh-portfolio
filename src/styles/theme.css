@@ -1,0 +1,110 @@
+/* =========================================================
+   THEME TOKENS — mặc định Light, preset Warm (mặc định trang) & Dark
+   ========================================================= */
+:root {
+  /* Font */
+  --font-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Nền & bề mặt */
+  --bg-page: #ffffff;
+  --bg-surface: #f6f6f4;
+  --bg-surface-alt: #ececea;
+  --bg-elevated: #ffffff;
+  --bg-inverse: #0c0407;
+
+  /* Chữ */
+  --ink-primary: #0c0407;
+  --ink-secondary: #4c4c4c;
+  --ink-muted: #6b6b6b;
+  --ink-inverse: #ffffff;
+
+  /* Màu nhấn */
+  --accent: #ff5a1f;
+  --accent-ink: #c2410c;
+  --accent-soft: rgba(255, 90, 31, 0.12);
+
+  /* Viền, bóng, lớp phủ */
+  --border-subtle: #e5e5e5;
+  --border-strong: #0c0407;
+  --overlay: rgba(12, 4, 7, 0.78);
+  --shadow-card: 0 1px 2px rgba(12, 4, 7, 0.04), 0 12px 32px rgba(12, 4, 7, 0.06);
+  --shadow-pop: 0 24px 64px rgba(0, 0, 0, 0.28);
+  --shadow-dropdown: 0 12px 32px rgba(12, 4, 7, 0.14);
+
+  /* Bo góc */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Bố cục */
+  --container: 1200px;
+  --gutter: 20px;
+  --section-gap: clamp(72px, 10vw, 140px);
+  --nav-h: 68px;
+
+  /* Họa tiết nền (.bg-art) — giữ nguyên từ bản gốc */
+  --pattern-image: url('../assets/5fa419786340470b003d601d_Group.svg');
+  --pattern-filter: invert(1) grayscale(1) brightness(2.95);
+  --pattern-opacity: 0.22;
+  --pattern-mask: linear-gradient(to bottom, transparent 0%, black 14%, black 100%);
+
+  /* Màu chip mùa vụ */
+  --season-prebfcm: #ffe1d4;
+  --season-bfcm: #1c1917;
+  --season-bfcm-ink: #ffb08f;
+  --season-holiday: #fdecc4;
+  --season-newyear: #d7f0dc;
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 32px; }
+}
+@media (min-width: 1200px) {
+  :root { --gutter: 48px; }
+}
+
+[data-theme='warm'] {
+  --bg-page: #faf8f5;
+  --bg-surface: #f2ede4;
+  --bg-surface-alt: #e6dfd5;
+  --bg-elevated: #fffdf9;
+  --bg-inverse: #1c1917;
+  --ink-primary: #1c1917;
+  --ink-secondary: #57534e;
+  --ink-muted: #6f6a64;
+  --ink-inverse: #faf8f5;
+  --border-subtle: #e2dad0;
+  --border-strong: #1c1917;
+  --pattern-filter: invert(1) sepia(0.18) brightness(2.85);
+  --pattern-opacity: 0.26;
+}
+
+[data-theme='dark'] {
+  --bg-page: #0c0c0e;
+  --bg-surface: #16161a;
+  --bg-surface-alt: #1f1f24;
+  --bg-elevated: #1c1c21;
+  --bg-inverse: #f4f4f5;
+  --ink-primary: #f4f4f5;
+  --ink-secondary: #b4b4bc;
+  --ink-muted: #a1a1aa;
+  --ink-inverse: #0c0c0e;
+  --accent: #ff7a45;
+  --accent-ink: #ff8f61;
+  --accent-soft: rgba(255, 122, 69, 0.16);
+  --border-subtle: #2a2a30;
+  --border-strong: #f4f4f5;
+  --overlay: rgba(0, 0, 0, 0.82);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-dropdown: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --pattern-filter: none;
+  --pattern-opacity: 0.18;
+  --season-prebfcm: #4a2416;
+  --season-bfcm: #f4f4f5;
+  --season-bfcm-ink: #c2410c;
+  --season-holiday: #45361a;
+  --season-newyear: #1d3b25;
+}
