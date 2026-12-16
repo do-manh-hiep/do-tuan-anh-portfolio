@@ -96,6 +96,7 @@ export function App() {
 
   return (
     <div id="top" className="body-wrapper">
+      <div className="bg-art" aria-hidden="true" />
       <Navbar />
       <HeroFilmstripSection />
       <AboutAndServicesSection />
