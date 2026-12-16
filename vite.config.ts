@@ -9,5 +9,5 @@ export default defineConfig({
     embeddedVisibility: 'hidden',
   },
   plugins: [react()],
-  base: '/vu-trong-dai-portfolio/',
+  base: '/do-tuan-anh-portfolio/',
 })

@@ -808,3 +808,18 @@ body,
   object-fit: cover;
   object-position: center 18%;
 }
+
+/* Tránh thẻ giữa (Card 02) đè che chữ đầu dòng "AI Creative & Meta Ads" của thẻ phải (Card 03) */
+@media (min-width: 992px) {
+  .home-hero-image-card-wrapper-03 .home-hero-image-card-headline-block {
+    padding-left: 3.75rem;
+    position: relative;
+    z-index: 2;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1200px) {
+  .home-hero-image-card-wrapper-03 .home-hero-image-card-headline-block {
+    padding-left: 4.5rem;
+  }
+}

@@ -15,7 +15,9 @@ interface WorkProjectCardProps {
 
 function WorkProjectCard({ project, onSelect }: WorkProjectCardProps) {
   const src = project.mp4Url || project.webmUrl;
-  const { poster, isVertical } = useAutoVideoPoster(src, project.posterUrl);
+  const autoMeta = useAutoVideoPoster(src, project.posterUrl);
+  const poster = project.posterUrl || autoMeta.poster;
+  const isVertical = project.isVertical ?? autoMeta.isVertical;
 
   return (
     <article className="katem-work-card" onClick={() => onSelect(project, isVertical, poster)}>
@@ -146,7 +148,7 @@ export function MyWorkSection() {
                 <iframe
                   src={activeModal.project.youtubeEmbedUrl}
                   title={activeModal.project.title}
-                  allow="autoplay; fullscreen"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
                   allowFullScreen
                 />
               ) : (
